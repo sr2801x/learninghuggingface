@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Image Generator</title>
+</head>
+<body>
+
+<h1>Text to Image Generator</h1>
+
+<input type="text" id="prompt" placeholder="Enter your idea..." size="50"/>
+<button onclick="generateImage()">Generate</button>
+
+<br><br>
+
+<img id="result" width="400"/>
+
+<script>
+async function generateImage() {
+  const prompt = document.getElementById("prompt").value;
+
+  const response = await fetch("http://localhost:5000/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ prompt })
+  });
+
+  const blob = await response.blob();
+  const imageUrl = URL.createObjectURL(blob);
+
+  document.getElementById("result").src = imageUrl;
+}
+</script>
+
+</body>
+</html>
